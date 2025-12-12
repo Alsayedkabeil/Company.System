@@ -1,0 +1,94 @@
+﻿@model IEnumerable<Department>
+@{
+    ViewData["Title"] = "Index";
+    // string? ViewDataMessage = ViewData["Message"] as string; // Must be cast to string
+    // string? ViewBagMessage = ViewBag.Message; // No need to cast
+}
+
+<div class="text-center mb-5 fade-in">
+    <h1 class="display-4 fw-bold mb-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+        <i class="bi bi-building me-2"></i>All Departments
+    </h1>
+    <div class="mx-auto" style="width: 80px; height: 4px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 2px;"></div>
+</div>
+
+<br />
+<br />
+
+
+
+@* <div class="alert alert-danger">
+    <p>
+        @ViewData["Message"]
+    </p>
+</div> *@
+
+@* <div class="alert alert-danger">
+    <p>
+        @ViewBagMessage
+    </p>
+</div> *@
+
+@if(!string.IsNullOrEmpty(TempData["Message"]as string))
+{
+    <div class="alert alert-success">
+        <p>
+            @TempData["Message"]
+        </p>
+    </div>
+}
+
+<a asp-action="Create" asp-controller="Department"
+   class="btn btn-primary mb-4 shadow-lg px-4 py-2 text-white fw-semibold rounded-pill">
+    <i class="bi bi-building-add me-2"></i> Create Department
+</a>
+
+@if (Model.Any())
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card shadow-lg border-0 rounded-3 h-100 overflow-hidden"
+                     style="transition: all 0.3s ease;">
+
+                    <!-- Header -->
+                    <div class="card-header text-center py-3"
+                         style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                        <h5 class="mb-0 fw-bold">@item.Name</h5>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="card-body" style="background-color: #ffffff;">
+                        <table class="table table-borderless mb-0">
+                            <tbody>
+                                <tr>
+                                    <th class="text-muted">Code:</th>
+                                    <td class="fw-semibold text-dark">@item.Code</td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Created:</th>
+                                    <td class="text-dark">@item.CreateAt.ToString("dd/MM/yyyy")</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Footer Buttons -->
+                    <div class="card-footer bg-light border-0 text-center pb-3">
+                        <partial name="ThreeButtonPartialView" model="@item.Id.ToString()" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+}
+else
+{
+    <div class="alert alert-warning mt-4 shadow-sm text-center">
+        <h4>No Departments Found 😢</h4>
+        <p>Try adding a new department to get started.</p>
+    </div>
+}

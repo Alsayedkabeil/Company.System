@@ -1,0 +1,255 @@
+﻿@model IEnumerable<Employee>
+@{
+    ViewData["Title"] = "Index";
+    // string? ViewDataMessage = ViewData["Message"] as string; // Must be cast to string
+    // string? ViewBagMessage = ViewBag.Message; // No need to cast
+}
+
+<div class="text-center mb-5 fade-in">
+    <h1 class="display-4 fw-bold mb-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+        <i class="bi bi-people-fill me-2"></i>All Employees
+    </h1>
+    <div class="mx-auto" style="width: 80px; height: 4px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 2px;"></div>
+</div>
+
+
+
+@* <div class="alert alert-danger">
+    <p>
+        @ViewData["Message"]
+    </p>
+</div> *@
+
+@* <div class="alert alert-danger">
+    <p>
+        @ViewBagMessage
+    </p>
+</div> *@
+
+@if(!string.IsNullOrEmpty(TempData["Message"]as string))
+{
+    <div class="alert alert-success">
+        <p>
+            @TempData["Message"]
+        </p>
+    </div>
+}
+
+<form class="d-flex align-items-center gap-2 my-4" id="searchForm">
+    <input id="SearchInput"
+           name="SearchInput"
+           class="form-control w-auto shadow-sm"
+           placeholder="🔍 Search by name..." />
+
+    <button type="button" class="btn btn-primary px-4 shadow-sm" id="searchBtn">
+        <i class="bi bi-search me-1"></i> Search
+    </button>
+</form>
+
+@* <form>
+    <div>
+        <input name="SearchInput" class="form-control" placeholder="Search by name..." />
+        <input type="submit" class="btn btn-success" value="Search" />
+    </div>
+</form> *@
+
+
+
+
+
+<a asp-action="Create" asp-controller="Employee" class="btn btn-primary mb-4 shadow-lg px-4 py-2 rounded-pill">
+    <i class="bi bi-person-plus-fill me-2"></i> Create Employee
+</a>
+
+<div id="employeeResults">
+    @if (Model.Any())
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card shadow-lg border-0 rounded-3 h-100 overflow-hidden">
+                        <!-- Header Section -->
+                        <div class="card-header text-white text-center py-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <div class="d-flex flex-column align-items-center">
+                                <img src="~/files/images/@item.ImageName"
+                                     alt="Image"
+                                     class="rounded-circle border border-light shadow-sm mb-2"
+                                     style="width: 90px; height: 90px; object-fit: cover;" />
+                                <h5 class="mb-0 fw-bold">@item.Name</h5>
+                                <small class="text-light opacity-75">Joined: @item.HiringDate.ToString("dd/MM/yyyy")</small>
+                            </div>
+                        </div>
+
+                        <!-- Body Section -->
+                        <div class="card-body" style="background: #f9fafb;">
+                            <table class="table table-sm mb-3">
+                                <tbody>
+                                    <tr>
+                                        <th class="text-muted">Age:</th>
+                                        <td>@item.Age</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted">Email:</th>
+                                        <td>@item.Email</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted">Phone:</th>
+                                        <td>@item.Phone</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted">Address:</th>
+                                        <td>@item.Address</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted">Salary:</th>
+                                        <td>@item.Salary.ToString("C")</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted">Created At:</th>
+                                        <td>@item.CreateAt.ToString("dd/MM/yyyy")</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="mb-2">
+                                @if (item.IsActive)
+                                {
+                                    <span class="badge bg-success me-1">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary me-1">Inactive</span>
+                                }
+
+                                @if (item.IsDeleted)
+                                {
+                                    <span class="badge bg-danger me-1">Deleted</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-primary me-1">Available</span>
+                                }
+
+                                @if (item.Department != null)
+                                {
+                                    <span class="badge bg-info text-dark">@item.Department.Name</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">No Department</span>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Footer Buttons -->
+                        <div class="card-footer bg-white border-0 text-center pb-3">
+                            <partial name="ThreeButtonPartialView" model="@item.Id.ToString()" />
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning mt-4 shadow-sm text-center">
+            <h4>No Employees Found 😢</h4>
+            <p>Try adding a new employee to get started.</p>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            let searchTimeout;
+            
+            $('#SearchInput').on('keyup', function() {
+                clearTimeout(searchTimeout);
+                const searchValue = $(this).val().trim();
+                
+                // Show loading indicator
+                if (searchValue.length > 0) {
+                    $('#employeeResults').html('<div class="text-center py-5"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div></div>');
+                }
+                
+                searchTimeout = setTimeout(function() {
+                    performEmployeeSearch(searchValue);
+                }, 500);
+            });
+            
+            $('#searchBtn').on('click', function(e) {
+                e.preventDefault();
+                const searchValue = $('#SearchInput').val().trim();
+                $('#employeeResults').html('<div class="text-center py-5"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div></div>');
+                performEmployeeSearch(searchValue);
+            });
+            
+            // Prevent form submission
+            $('#searchForm').on('submit', function(e) {
+                e.preventDefault();
+                const searchValue = $('#SearchInput').val().trim();
+                $('#employeeResults').html('<div class="text-center py-5"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div></div>');
+                performEmployeeSearch(searchValue);
+            });
+            
+            function performEmployeeSearch(searchValue) {
+                $.ajax({
+                    url: '/Employee/Search',
+                    type: 'GET',
+                    data: { SearchInput: searchValue || '' },
+                    success: function(result) {
+                        $('#employeeResults').html(result);
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Search error:', error);
+                        console.error('Response:', xhr.responseText);
+                        $('#employeeResults').html('<div class="alert alert-danger mt-4 text-center"><h5>Error occurred while searching</h5><p>Please try again or refresh the page.</p></div>');
+                    }
+                });
+            }
+        });
+    </script>
+}
+
+
+@*    JS Ajax Code
+
+<script>
+    const SearchInput = $('#SearchInput')
+    const table = $('table')
+
+    searchBar.on('keyup', function (event))
+    {
+
+        var searchValue = searchBar.val();
+
+        $.ajax
+        (
+          {    url: '/Employee/Search',
+               type: 'Get',
+               data: { SearchInput, searchValue },
+
+            success: function (result)
+            {
+                table.html(result)
+            },
+
+            error: function (xhr, status, error)
+            {
+                console.log(error)
+            }
+        
+          }
+        
+        )
+
+    }
+</script>  *@
+
+
+
+
+

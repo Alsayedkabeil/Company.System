@@ -1,0 +1,238 @@
+﻿/*---------------------------
+    Modern Auth Pages - Purple/Indigo Theme
+----------------------------*/
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Background */
+body {
+    font-family: 'Inter', 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f5f7fa 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1f2937;
+    padding: 2rem 1rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.3) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* --- Card Container --- */
+.main-agileinfo {
+    width: 90%;
+    max-width: 420px;
+    padding: 3em 2.5em;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    text-align: center;
+    transition: all 0.4s ease;
+    animation: fadeIn 0.7s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.main-agileinfo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px -12px rgba(102, 126, 234, 0.25);
+}
+
+/* --- Title --- */
+h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.25em;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5em;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* --- Inputs --- */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 1em 1.25em;
+    margin: 0.75em 0;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #1f2937;
+    font-size: 0.95em;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+input::placeholder {
+    color: #9ca3af;
+}
+
+input:focus {
+    border-color: #667eea;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+}
+
+/* --- Submit Button --- */
+input[type="submit"] {
+    width: 100%;
+    padding: 1em;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    font-size: 1em;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    margin-top: 1.5em;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(102, 126, 234, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+input[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(102, 126, 234, 0.4);
+}
+
+input[type="submit"]:hover::before {
+    left: 100%;
+}
+
+input[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* --- Checkbox & Links --- */
+.wthree-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875em;
+    color: #6b7280;
+    flex-wrap: wrap;
+    margin-top: 1em;
+}
+
+input.checkbox {
+    accent-color: #667eea;
+    width: 1.1em;
+    height: 1.1em;
+    cursor: pointer;
+}
+
+.agileits-top p {
+    margin-top: 1.5em;
+    font-size: 0.9em;
+    color: #6b7280;
+    font-family: 'Inter', sans-serif;
+}
+
+.agileits-top p a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.agileits-top p a:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+/* --- Footer --- */
+.colorlibcopy-agile p {
+    margin-top: 2em;
+    font-size: 0.8em;
+    color: #9ca3af;
+    font-family: 'Inter', sans-serif;
+}
+
+.colorlibcopy-agile p a {
+    color: #667eea;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.colorlibcopy-agile p a:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+/* --- Animation --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5em;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="submit"] {
+        padding: 0.8em;
+        font-size: 0.9em;
+    }
+
+    .main-agileinfo {
+        padding: 2em 1.5em;
+    }
+
+    .wthree-text {
+        flex-direction: column;
+        gap: 0.5em;
+    }
+}

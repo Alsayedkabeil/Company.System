@@ -1,0 +1,34 @@
+﻿@model CreateDepartmentDto
+@{
+    ViewData["Title"] = "Edit Department";
+}
+
+<div class="container mt-5 fade-in">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold mb-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+            <i class="bi bi-pencil-square me-2"></i>Edit Department
+        </h1>
+        <div class="mx-auto" style="width: 80px; height: 4px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 2px;"></div>
+    </div>
+
+    <form asp-action="Edit" asp-controller="Department" method="post" style="max-width: 600px; margin: 0 auto;">
+        <div class="card shadow-xl border-0 rounded-3 p-4 mb-4">
+            <partial name="CreateEditPartialView/createeditpartialview" />
+        </div>
+
+        <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
+            <button type="submit" class="btn btn-warning px-5 py-2 fw-semibold shadow-lg rounded-pill text-white">
+                <i class="bi bi-save2-fill me-2"></i> Save Changes
+            </button>
+            <a asp-action="Index" asp-controller="Department" class="btn btn-outline-secondary px-5 py-2 fw-semibold rounded-pill shadow-sm">
+                <i class="bi bi-arrow-left-circle me-2"></i> Back to List
+            </a>
+        </div>
+    </form>
+</div>
+
+@section ValidationSection {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}

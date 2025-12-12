@@ -1,0 +1,23 @@
+﻿@model string
+
+<td>
+    <a asp-action="Details" asp-route-id="@Model"
+       class="btn btn-info text-white shadow-sm rounded-pill px-3 py-2"
+       style="font-size: 0.875rem;">
+        <i class="bi bi-eye"></i> Details
+    </a>
+</td>
+<td>
+    <a asp-action="Edit" asp-route-id="@Model"
+       class="btn btn-warning text-white shadow-sm rounded-pill px-3 py-2"
+       style="font-size: 0.875rem;">
+        <i class="bi bi-pencil-square"></i> Edit
+    </a>
+</td>
+<td>
+    <a asp-action="Delete" asp-route-id="@Model"
+       class="btn btn-danger text-white shadow-sm rounded-pill px-3 py-2"
+       style="font-size: 0.875rem;">
+        <i class="bi bi-trash"></i> Delete
+    </a>
+</td>
