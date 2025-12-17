@@ -1,141 +1,226 @@
-# Company System
+# Company System — Company Management (MVC) 🏢
 
-A backend-oriented Company Management System built with **ASP.NET Core** following clean architecture principles and industry best practices.  
-This project is designed as a **portfolio-ready application** showcasing real-world backend development skills.
+A backend-focused **Company Management System** built with **ASP.NET Core (MVC)** following Clean Architecture principles. This repository is a portfolio-ready project demonstrating real-world backend development, role-based access, and MVC views for administrative workflows.
+
+**Live demo:** [http://c0mpanymvc.runasp.net/](http://c0mpanymvc.runasp.net/)
+**Repository:** [https://github.com/Alsayedkabeil/Company.System](https://github.com/Alsayedkabeil/Company.System)
 
 ---
 
-## 🚀 Features
+## 🚀 Quick summary
 
-- Employee Management
-- Authentication & Authorization
-- Role-based access control
-- RESTful APIs
-- Secure configuration handling
-- Clean and maintainable architecture
+This project provides core company management capabilities: employee registration, department assignment, role-based authorization, and administrative views. The application focuses on producing clean, testable backend code while offering a simple MVC-based user interface for management tasks.
+
+Ideal for showcasing backend skills during interviews, code reviews, and portfolio presentations.
+
+---
+
+## 🔧 Key Features
+
+* Employee CRUD (Create / Read / Update / Delete)
+* Department management
+* Role-based access control (Admin / Manager / Employee)
+* Authentication & Authorization (JWT + Identity or Cookie-based for MVC)
+* MVC Views for admin workflows (Employee registration, listing, editing)
+* RESTful APIs for integration with other clients
+* Secure configuration handling (no secrets in source control)
 
 ---
 
 ## 🧱 Architecture & Design
 
-The project follows **Clean Architecture** and **SOLID principles**:
+The project follows **Clean Architecture** and SOLID principles:
 
-- **Presentation Layer** (API / MVC)
-- **Application Layer**
-- **Domain Layer**
-- **Infrastructure Layer**
+* **Presentation Layer:** Company.Pro.API / Company.Pro.PL (MVC endpoints & Views)
+* **Application Layer:** Use-cases, DTOs, and interfaces
+* **Domain Layer:** Core entities and business rules
+* **Infrastructure Layer:** EF Core, persistence, authentication providers
 
-### Design Patterns Used
-- Repository Pattern  
-- Unit of Work  
-- Specification Pattern  
-- Dependency Injection  
+### Patterns used
 
----
-
-## 🛠️ Technologies Used
-
-- **ASP.NET Core**
-- **Entity Framework Core**
-- **SQL Server**
-- **LINQ**
-- **JWT Authentication**
-- **RESTful APIs**
-- **Git & GitHub**
+* Repository Pattern
+* Unit of Work
+* Specification Pattern
+* Dependency Injection
 
 ---
 
-## 🔐 Security Practices
+## 🛠️ Technology Stack
 
-- Sensitive data is excluded from source control
-- Environment-based configuration
-- Secure authentication mechanisms
-- GitHub Secret Scanning compliance
-
----
-
-## 📂 Project Structure
-
-Company.System
-│
-├── Company.Pro.API
-├── Company.Pro.Application
-├── Company.Pro.Domain
-├── Company.Pro.Infrastructure
-└── Company.Pro.PL
+* **Framework:** ASP.NET Core (recommended: .NET 6/7/8)
+* **ORM:** Entity Framework Core
+* **Database:** SQL Server (example)
+* **Auth:** ASP.NET Identity (Cookie or JWT)
+* **Frontend:** Razor MVC Views
+* **Tools:** Git, GitHub, Postman
 
 ---
 
-## ⚙️ Getting Started
+## 📁 Project structure
+
+```
+Company.System/
+├── Company.Pro.API         # MVC API project (entry)
+├── Company.Pro.PL          # Presentation (Views)
+├── Company.Pro.Application # Application logic (use-cases)
+├── Company.Pro.Domain      # Domain entities & value objects
+├── Company.Pro.Infrastructure # EF Core, Repositories, Migrations
+└── tests/                  # Unit & integration tests
+```
+
+---
+
+## ⚙️ Getting started (local)
 
 ### Prerequisites
-- .NET SDK
-- SQL Server
-- Git
 
-🧪 Development Workflow
+* .NET SDK (recommended version in global.json)
+* SQL Server (or LocalDB)
+* Git
 
-dev branch → Active development
+### Run locally
 
-master branch → Stable production-ready code
+1. Clone the repo:
 
-git checkout dev
-git commit -m "New feature"
-git checkout master
-git merge dev
+```bash
+git clone https://github.com/Alsayedkabeil/Company.System.git
+cd Company.System
+```
 
-📌 Purpose of This Project
+2. Copy configuration:
 
-This project is built to demonstrate:
+```bash
+cp appsettings.example.json appsettings.json
+# or create appsettings.json manually from example
+```
 
-Backend system design
+3. Update connection string in `appsettings.json` with your DB credentials. Use placeholders like `your_server`, `your_db`, `your_user`, `your_password`.
 
-Clean code practices
+4. Apply EF Core migrations and seed sample data:
 
-Real-world Git workflow
+```bash
+# from the Infrastructure or API project directory
+dotnet ef database update
+# (optional) run any seeder included in the project
+```
 
-Production-ready structure
+5. Run the project:
 
-It is not a tutorial project, but a practical implementation of backend engineering concepts.
+```bash
+cd Company.Pro.API
+dotnet run
+```
 
-👤 Author
-
-Alsayed Kabeil
-Backend .NET Developer
-
-GitHub: Alsayedkabeil
-
-## ⚙️ Configuration
-
-This project uses environment-based configuration.
-
-To run the project locally:
-1. Create an `appsettings.json` file
-2. Copy the structure from `appsettings.example.json`
-3. Provide your own credentials and secrets
-
-Sensitive data is intentionally excluded from source control.
-
-
-⭐ Feedback
-
-If you find this project useful or have suggestions, feel free to open an issue or star the repository ⭐
-
+Open the app in your browser at `https://localhost:{port}` or the configured BaseUrl.
 
 ---
 
-## 
+## 🔐 Configuration & Secrets
 
+* **Never** commit real secrets or keys. Use environment variables or user secrets.
+* Example environment variables:
+
+```
+ConnectionStrings__DefaultConnection=Server=your_server;Database=your_db;User Id=your_user;Password=your_password;
+JwtOptions__SecretKey=your_jwt_secret_key_min_32_chars
+```
+
+---
+
+## 💾 Database & Seeding
+
+* The project includes EF Core migrations. To add migrations:
+
+```bash
+dotnet ef migrations add <MigrationName> -p Company.Pro.Infrastructure -s Company.Pro.API
+```
+
+* To update database:
+
+```bash
+dotnet ef database update -p Company.Pro.Infrastructure -s Company.Pro.API
+```
+
+* If the solution includes a data seeder, run it after migrations to load demo employees, departments, and roles.
+
+---
+
+## 🧪 Testing
+
+* Unit tests and integration tests (if present) are located in the `tests/` folder.
+* Run all tests:
+
+```bash
+dotnet test
+```
+
+---
+
+## 🔁 Git workflow & Branching
+
+Recommended workflow used in this project:
+
+* `dev` branch → active development
+* `master` branch → stable production-ready code
+
+Basic flow:
 
 ```bash
 git checkout dev
-touch README.md   
-git add README.md
-git commit -m "Add professional README"
-git push
-
+# work and commit
 git checkout master
 git merge dev
 git push
+```
 
+---
 
+## 🚀 Deployment / Demo
+
+A free demo is available at: [http://c0mpanymvc.runasp.net/](http://c0mpanymvc.runasp.net/)
+(Hosted on a free ASP.NET hosting platform — suitable for demos; *do not use for sensitive data*.)
+
+---
+
+## 🧾 What this project demonstrates (for recruiters)
+
+* Practical backend engineering with ASP.NET Core
+* Clean Architecture applied to a real domain
+* Role-based auth and secure configuration
+* Building maintainable MVC applications that integrate with APIs
+
+---
+
+## 📌 Short description for CV (one-liner)
+
+**Company Management System** — Backend-focused ASP.NET Core MVC application demonstrating employee, department, and role management with secure authentication and clean architecture.
+
+---
+
+## 🔖 GitHub Tagline (choose one)
+
+* `Company Management MVC | ASP.NET Core · EF Core · Identity`
+* `Backend-focused Company Management System (MVC) — Clean Architecture`
+
+Set these under the repository **About → Description** and add topics:
+
+```
+aspnet-core, mvc, ef-core, identity, clean-architecture, backend
+```
+
+---
+
+## 📞 Contact / Author
+
+**Alsayed Kabeil** — Backend .NET Developer
+GitHub: [https://github.com/Alsayedkabeil](https://github.com/Alsayedkabeil)
+
+---
+
+## ✅ Next steps I can help with
+
+* Add a polished `LICENSE` file (MIT recommended)
+* Create a short CV project paragraph (tailored for job applications)
+* Generate a LinkedIn post for this project (English & Arabic)
+
+If you want any of these, tell me which and I’ll prepare them now.
